@@ -117,6 +117,22 @@ call :SetAndroidHome "%SCRIPT_DIR%"
 
 echo.
 echo ============================================
+echo Allowing adb through Windows Firewall...
+echo ============================================
+REM "Connect phone.cmd" finds phones on the Wi-Fi through adb's network discovery
+REM (mDNS). Without an inbound rule Windows Firewall blocks it silently, or pops a
+REM prompt an operator without admin rights cannot accept. Re-created each run so the
+REM rule always points at this folder's adb.exe.
+netsh advfirewall firewall delete rule name="automation adb" >nul 2>&1
+netsh advfirewall firewall add rule name="automation adb" dir=in action=allow program="%SCRIPT_DIR%platform-tools\adb.exe" enable=yes profile=any >nul
+if errorlevel 1 (
+    echo WARNING: could not add the firewall rule. Phones may not be found over Wi-Fi.
+) else (
+    echo Firewall rule "automation adb" added.
+)
+
+echo.
+echo ============================================
 echo COMPLETED: Node.js, Appium and UiAutomator2 are ready.
 echo.
 echo Close and reopen any command window before using
