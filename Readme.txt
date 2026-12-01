@@ -7,6 +7,17 @@ finish running. It installs Node.js, Appium and the UiAutomator2 driver.
 Step 2:
 Click on the "automation.exe" file to run
 
+Connecting a phone over Wi-Fi (Wireless debugging):
+Double-click "Connect phone.cmd". A page opens in the browser with a QR code
+and the steps to follow on the phone (Settings > Developer options > Wireless
+debugging > Pair device with QR code, then scan). The page turns green when the
+phone is connected. It works whether or not automation.exe is running. Keep its
+black window open while connecting, and close it when done.
+If a phone restarts, Wireless debugging switches itself off: swipe down on the
+phone and tap the "Wireless debugging" tile to turn it back on.
+Run setup.cmd as administrator once after updating, so Windows Firewall lets adb
+find phones on the Wi-Fi.
+
 
 === LINUX ===
 
